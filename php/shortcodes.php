@@ -235,7 +235,7 @@ function gmuw_pf_results($atts = [], $content = null, $tag = ''){
   $content .= '<h3>Results</h3>';
 
   $content .= '<p class="pf-search-results-note">';
-  $content .= 'Your searched for &ldquo;<em>'.sanitize_text_field($search).'</em>&rdquo; in &ldquo;<em>'.$who.'</em>&rdquo;.';
+  $content .= 'You searched for &ldquo;<em>'.sanitize_text_field($search).'</em>&rdquo; in &ldquo;<em>'.$who.'</em>&rdquo;.';
   $content .= '</p>';
 
   //should we show department results?
