@@ -118,9 +118,11 @@ function gmuw_pf_fix_post_meta_departments($post_id) {
         $acronym = get_post_meta($post_id, 'acronym', true );
         //get post title
         $department_name = get_the_title($post_id);
+        //get phone number
+        $phone_number = get_post_meta($post_id, 'phone_number', true );
 
         //set custom search key
-        update_post_meta($post_id, 'search_key', $department_name . ' ' . $acronym);
+        update_post_meta($post_id, 'search_key', $department_name . ' ' . $acronym. ' ' . $phone_number);
 
     }
 
