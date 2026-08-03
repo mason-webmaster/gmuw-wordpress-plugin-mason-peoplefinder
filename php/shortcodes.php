@@ -439,6 +439,10 @@ function gmuw_pf_return_search_results_array_facultystaff($search){
     /* --disable this section if search performance is too bad-- */
     //...and get any departments the names of which match the search term, and the ids of which occur in any of the user meta fields which link to departments...
 
+    //only search the department results if the search term is longer than 2 characters
+    //shorter search terms may result in many department results, making the resulting query too long to run in WPEngine
+    if (strlen($search_term)>2) {
+
     //get the ID numbers of departments taxonomy terms whose names match this search term
     $my_department_result_term_ids = get_terms([
         'taxonomy' => 'department',
@@ -484,6 +488,9 @@ function gmuw_pf_return_search_results_array_facultystaff($search){
     //print_r($users_meta_query_array);
     //echo '</pre>';
     //die();
+
+    }
+
     /* --end section to disable if search performance is too bad-- */
 
     //assemble the final, full meta query array
