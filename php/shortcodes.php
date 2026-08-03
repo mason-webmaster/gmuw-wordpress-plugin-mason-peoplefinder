@@ -263,7 +263,11 @@ function gmuw_pf_results($atts = [], $content = null, $tag = ''){
   }
 
   //if we have no results at all, display message
-  if (!$search_results_department[0] && !$search_results_facstaff[0] && !$search_results_students[0]) {
+  if (
+    (!isset($search_results_department) || !$search_results_department[0]) && 
+    (!isset($search_results_facstaff) || !$search_results_facstaff[0]) && 
+    (!isset($search_results_students) || !$search_results_students[0])
+  ) {
     $content.="<p>No results found.</p>";
   }
 
