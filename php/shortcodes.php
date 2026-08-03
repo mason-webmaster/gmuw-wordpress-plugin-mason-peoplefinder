@@ -443,51 +443,51 @@ function gmuw_pf_return_search_results_array_facultystaff($search){
     //shorter search terms may result in too many department results, making the resulting query too long to run in WPEngine
     if (strlen($search_term)>2) {
 
-    //get the ID numbers of departments taxonomy terms whose names match this search term
-    $my_department_result_term_ids = get_terms([
-        'taxonomy' => 'department',
-        'hide_empty' => false,
-        'name__like' => $search_term,
-        'fields' => 'ids'
+      //get the ID numbers of departments taxonomy terms whose names match this search term
+      $my_department_result_term_ids = get_terms([
+          'taxonomy' => 'department',
+          'hide_empty' => false,
+          'name__like' => $search_term,
+          'fields' => 'ids'
 
-    ]);
-    //print_r($my_department_result_term_ids);
+      ]);
+      //print_r($my_department_result_term_ids);
 
-    //do we have matching department taxonomy terms?
-    if ($my_department_result_term_ids) {
+      //do we have matching department taxonomy terms?
+      if ($my_department_result_term_ids) {
 
-      //loop through the matching department IDs
-      foreach($my_department_result_term_ids as $my_department_result_term_id) {
+        //loop through the matching department IDs
+        foreach($my_department_result_term_ids as $my_department_result_term_id) {
 
-        //add items to the meta query array for each field which could have a department ID
-        $temporary_array[]=array(
-          'key' => 'pf_affiliation_approved',
-          'value' => $my_department_result_term_id,
-          'compare' => 'LIKE'
-        );
-        $temporary_array[]=array(
-          'key' => 'pf_affiliation_2_approved',
-          'value' => $my_department_result_term_id,
-          'compare' => 'LIKE'
-        );
-        $temporary_array[]=array(
-          'key' => 'pf_department_approved',
-          'value' => $my_department_result_term_id,
-          'compare' => 'LIKE'
-        );
-        $temporary_array[]=array(
-          'key' => 'pf_department_2_approved',
-          'value' => $my_department_result_term_id,
-          'compare' => 'LIKE'
-        );
+          //add items to the meta query array for each field which could have a department ID
+          $temporary_array[]=array(
+            'key' => 'pf_affiliation_approved',
+            'value' => $my_department_result_term_id,
+            'compare' => 'LIKE'
+          );
+          $temporary_array[]=array(
+            'key' => 'pf_affiliation_2_approved',
+            'value' => $my_department_result_term_id,
+            'compare' => 'LIKE'
+          );
+          $temporary_array[]=array(
+            'key' => 'pf_department_approved',
+            'value' => $my_department_result_term_id,
+            'compare' => 'LIKE'
+          );
+          $temporary_array[]=array(
+            'key' => 'pf_department_2_approved',
+            'value' => $my_department_result_term_id,
+            'compare' => 'LIKE'
+          );
+
+        }
 
       }
-
-    }
-    //echo '<pre>';
-    //print_r($users_meta_query_array);
-    //echo '</pre>';
-    //die();
+      //echo '<pre>';
+      //print_r($users_meta_query_array);
+      //echo '</pre>';
+      //die();
 
     }
 
