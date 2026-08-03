@@ -505,6 +505,9 @@ function gmuw_pf_return_search_results_array_facultystaff($search){
     )
   );
 
+  //assume no users
+  $number_of_visibile_users=0;
+
   //do we have users to display?
   if ($myusers) {
 
