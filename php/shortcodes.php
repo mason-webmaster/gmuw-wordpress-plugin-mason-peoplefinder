@@ -296,7 +296,7 @@ function gmuw_pf_return_search_results_array_departments($search){
   //get posts which match this search term
   $myposts = get_posts(
     array(
-      'numberposts' => -1,
+      'numberposts' => 100,
       'post_type'  => 'department',
       'order' => 'ASC',
       'orderby' => 'title',
@@ -317,7 +317,7 @@ function gmuw_pf_return_search_results_array_departments($search){
     $content .= '<h4>Departments</h4>';
 
     //display number of results
-    $content .= '<p class="number_results">'.sizeof($myposts).' result' . (sizeof($myposts)>1?'s':'') . '</p>';
+    $content .= '<p class="number_results">' . gmuw_pf_results_count_output($myposts) . '</p>';
 
     //loop through posts
     foreach ($myposts as $mypost) {
@@ -513,6 +513,7 @@ function gmuw_pf_return_search_results_array_facultystaff($search){
   //get users
   $myusers = get_users(
     array(
+      'number' => 100,
       'orderby' => 'meta_value',
       'order' => 'ASC',
       'meta_key' => 'pf_name',
@@ -544,7 +545,7 @@ function gmuw_pf_return_search_results_array_facultystaff($search){
       $content .= '<h4>Faculty/Staff</h4>';
 
       //display number of results
-      $content .= '<p class="number_results">'.sizeof($myusers).' result' . (sizeof($myusers)>1?'s':'') . '</p>';
+      $content .= '<p class="number_results">' . gmuw_pf_results_count_output($myusers) . '</p>';
 
       //loop through users
       foreach ($myusers as $myuser) {
@@ -682,7 +683,7 @@ function gmuw_pf_return_search_results_array_students($search){
   $like = '%' . $wpdb->esc_like( str_replace("'","\'",$search) ) . '%';
   //assemble sql statement
   $sql = $wpdb->prepare(
-    "SELECT * FROM ".$student_table_name." WHERE search_key LIKE %s ORDER BY student_name;",
+    "SELECT * FROM ".$student_table_name." WHERE search_key LIKE %s ORDER BY student_name LIMIT 100;",
     $like
   );
 
@@ -696,7 +697,7 @@ function gmuw_pf_return_search_results_array_students($search){
     $content .= '<h4>Students</h4>';
 
     //display number of results
-    $content .= '<p class="number_results">'.sizeof($student_results).' result' . (sizeof($student_results)>1?'s':'') . '</p>';
+    $content .= '<p class="number_results">' . gmuw_pf_results_count_output($student_results) . '</p>';
 
     //loop through student results
     foreach($student_results as $student_result){
@@ -734,5 +735,29 @@ function gmuw_pf_return_search_results_array_students($search){
 
   //return value
   return array(sizeof($student_results),$content); //array of number of results and content
+
+}
+
+//function to generate the count of search results output
+function gmuw_pf_results_count_output( $results_array ) {
+
+  //initialize variables
+  $return_value='';
+
+  //return early if this is not an array
+  if ( gettype($results_array) != 'array' ) {
+    return;
+  } 
+
+  //calculate output for number of results
+  $results_count = sizeof($results_array);
+  $results_count_100_or_more = $results_count == 100;
+  $results_count_text = $results_count_100_or_more ? '100+' : $results_count;
+  $results_output = $results_count_text . ' result' . ( $results_count > 1 || $results_count_100_or_more ? 's' : '' );
+
+  $return_value = $results_output;
+
+  //return
+  return $return_value;
 
 }
