@@ -3,9 +3,18 @@
 /* Default and small screens */
 
 
+.pf-search-results-note,
+.pf-search-error {
+	padding: 0.5em;
+}
+
 .pf-search-results-note {
 	font-weight: bold;
 	background-color: #fff7d9;
+}
+
+.pf-search-error {
+	background-color: #ffe7c9;
 }
 
 .pf-search-results-name {

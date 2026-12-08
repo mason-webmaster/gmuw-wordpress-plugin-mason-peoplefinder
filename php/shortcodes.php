@@ -198,12 +198,17 @@ function gmuw_pf_results($atts = [], $content = null, $tag = ''){
   // fix search string for single quotes
     $search=str_replace("\'","'",$search);
 
-  //Initialize output variable
-    $content="";
+  //trim search string
+    $search = trim( $search );
 
   //if we don't we even have a search, return early
-  if (!isset($_GET['gmuw_pf_search'])) {
-    return;
+  if ( ! isset($_GET['gmuw_pf_search']) || ! $_GET['gmuw_pf_search'] ) {
+    return "<div class='pf-search-results'><h3>Results</h3><p class='pf-search-results-note'>Please enter a search term in the search field.</p></div>";
+  }
+
+  //if the search is too short, return early
+  if ( strlen($search) < 2 ) {
+    return "<div class='pf-search-results'><h3>Results</h3><p class='pf-search-results-note'>Please enter more than a single character in the search field.</p></div>";
   }
 
   //is the search a phone number?
@@ -211,6 +216,9 @@ function gmuw_pf_results($atts = [], $content = null, $tag = ''){
     //remove non-digit characters from search string
     $search = preg_replace("/[^0-9]/", '', $search);
   }
+
+  //Initialize output variable
+    $content="";
 
   //Build output
     $content.="<div class='pf-search-results'>";
