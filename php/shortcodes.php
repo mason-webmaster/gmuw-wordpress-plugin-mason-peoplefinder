@@ -203,7 +203,7 @@ function gmuw_pf_results($atts = [], $content = null, $tag = ''){
 
   //if we don't we even have a search, return early
   if ( ! isset($_GET['gmuw_pf_search']) || ! $_GET['gmuw_pf_search'] ) {
-    return "<div class='pf-search-results'><h3>Results</h3><p class='pf-search-results-note'>Please enter a search term in the search field.</p></div>";
+    return;
   }
 
   //if the search is too short, return early
